@@ -5,7 +5,7 @@
 // carNeeds to match.
 (function () {
   var carNeeds = ["All Season Tires", "All Weather Tires", "Winter Tires"];
-  var metric = /^(LT)?\d{3}\/\d{2}R\d{2}$/;
+  var metric = /^(P|LT)?\d{3}\/\d{2}R\d{2}$/; // P225/65R17 is fine too
   var inches = /^(LT)?\d{2}x\d{1,2}(\.\d{1,2})?R\d{2}(LT)?$/;
   document.querySelectorAll("form[name='quote']").forEach(function (form) {
     var size = form.querySelector("input[name='tire_size']");
