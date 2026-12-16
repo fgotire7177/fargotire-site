@@ -33,7 +33,7 @@
 <option>Just a question</option>
 </select></div>
 <div class="field"><label for="q-vehicle">Vehicle or equipment *</label><input id="q-vehicle" name="vehicle" type="text" placeholder="2019 Ford F-150, JD 8R, etc." required></div>
-<div class="field"><label for="q-size">Tire size *</label><input id="q-size" name="tire_size" type="text" aria-describedby="q-size-hint" required><span class="field-hint" id="q-size-hint">It's printed on the tire's sidewall or on a factory sticker inside the driver's side door jamb.</span></div>
+<div class="field"><label for="q-size">Tire size *</label><input id="q-size" name="tire_size" type="text" placeholder="225/65R17" autocomplete="off" aria-describedby="q-size-hint" required><span class="field-hint" id="q-size-hint">Car and light truck sizes look like 225/65R17. It's printed on the tire's sidewall or on a factory sticker inside the driver's side door jamb.</span></div>
 <div class="field"><label for="q-qty">How many?</label><input id="q-qty" name="quantity" type="number" min="1" inputmode="numeric"></div>
 <div class="field"><label for="q-photo">Sidewall photo (optional)</label><input id="q-photo" name="photo" type="file" accept="image/*"></div>
 <div class="field field-wide"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4"></textarea></div>
@@ -44,5 +44,6 @@
 </div></fieldset>
 <div class="field-wide"><button class="btn btn-red" type="submit">Send request</button></div>
 </form>
+<script src="/js/tire-size.js" defer></script>
 </div>
 </section>
