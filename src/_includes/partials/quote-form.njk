@@ -16,9 +16,9 @@
 <p class="quote-coupon" hidden>Asking about: <span></span></p>
 <p class="field-wide form-note">Fields marked * are required.</p>
 <div class="field"><label for="q-name">Name *</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
-{#- Phone or email: at least one. site.js enforces it with the browser's own validation. -#}
-<div class="field"><label for="q-phone">Phone *</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="q-reach-hint"></div>
-<div class="field"><label for="q-email">Email *</label><input id="q-email" name="email" type="email" autocomplete="email" aria-describedby="q-reach-hint"><span class="field-hint" id="q-reach-hint">Phone or email: one is enough.</span></div>
+{#- Phone is required, as xxx-xxx-xxxx. site.js adds the dashes; the pattern blocks anything else. Email is optional. -#}
+<div class="field"><label for="q-phone">Phone *</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="xxx-xxx-xxxx" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Use the format xxx-xxx-xxxx" required></div>
+<div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
 <div class="field"><label for="q-need">What do you need? *</label>
 {#- The empty first choice makes required work: the browser won't send the form until one is picked. -#}
 <select id="q-need" name="need" required>
