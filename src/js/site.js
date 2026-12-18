@@ -162,16 +162,25 @@
   document.querySelectorAll("form[name='quote']").forEach(function (form) {
     var page = form.querySelector("input[name='page']");
     if (page) page.value = window.location.pathname;
-    // Phone or email: at least one. A custom message on Phone makes the browser stop the send and say so.
+    // Phone: required, as xxx-xxx-xxxx. Add the dashes while typing, and tidy pasted or autofilled numbers.
     var phone = form.querySelector("input[name='phone']");
-    var email = form.querySelector("input[name='email']");
-    if (phone && email) {
-      var syncReach = function () {
-        phone.setCustomValidity(phone.value.trim() || email.value.trim() ? "" : "Please enter a phone number or an email.");
+    if (phone) {
+      var formatPhone = function () {
+        // US numbers never start with 1, so a leading 1 is the country code. Extra digits stay, so the check catches them.
+        var d = phone.value.replace(/\D/g, "").replace(/^1/, "");
+        phone.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join("-");
       };
-      phone.addEventListener("input", syncReach);
-      email.addEventListener("input", syncReach);
-      syncReach();
+      var checkPhone = function () {
+        phone.setCustomValidity(phone.value && !/^\d{3}-\d{3}-\d{4}$/.test(phone.value) ? "Please enter a 10-digit phone number, like 701-555-0123." : "");
+      };
+      phone.addEventListener("input", function () {
+        // Leave the text alone while someone edits the middle, so the cursor doesn't jump.
+        if (phone.selectionStart === phone.value.length) formatPhone();
+        checkPhone();
+      });
+      phone.addEventListener("change", function () { formatPhone(); checkPhone(); });
+      if (phone.value) formatPhone();
+      checkPhone();
     }
     if (coupon) {
       var input = form.querySelector("input[name='coupon']");
